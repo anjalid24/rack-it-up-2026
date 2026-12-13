@@ -1,46 +1,17 @@
-# TODO: project name
+# Paper Predictor
 
-TODO: one line on what it does.
+Paper Predictor turns a syllabus and two or three past exam papers into practice questions, a list of recurring topics with evidence, and a revision order based on estimated marks covered per hour. It's for students who need to decide what to practise first. The scores are study priorities, not predictions of what will appear or guarantees of marks.
 
-Rack It Up 2026 submission (Unstop, Karma Enterprises). Deadline **Sun 13 Dec 2026, 6:00 PM IST**. Late submissions are not scored.
+## Run locally
 
-## What it does
+1. Use Node.js 22 and run `npm install`.
+2. Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY` to your Google AI Studio key. Never commit the key.
+3. Run `npm run dev` and open `http://localhost:3000`. `npm run build` checks the production build.
 
-TODO: 2-4 sentences on what the app does. The demo video and the deck should match this.
+Deploy on Vercel with `GEMINI_API_KEY` in the Production environment. The worked example is prewritten and does not call Gemini. A custom prediction sends the supplied text to Google Gemini, so use public papers and remove private details. Paper Predictor does not keep a database of your text. Use a separate quota-limited key for a public demo.
 
-## Who it is for
+## Tech
 
-TODO: the user this is built for, and the problem it solves for them.
+Next.js App Router, React, TypeScript, Tailwind CSS, and the Gemini API. The API makes one request for structured JSON, validates the response, and sorts the revision list. There is no account or database.
 
-## Tech stack
-
-- Next.js (App Router) + TypeScript
-- Tailwind CSS
-- TODO: database, API, model provider, anything else you add
-
-## How to run
-
-```bash
-npm install
-npm run dev          # http://localhost:3000
-npm run build        # production build
-npm start            # run the production build
-```
-
-Copy `.env.example` to `.env.local` and add any keys you use.
-
-## Live demo
-
-TODO: deployed URL. It has to stay live until Demo Day, 20 Dec 2026.
-
-## Demo video
-
-TODO: link to the video, 3 minutes maximum.
-
-## Presentation
-
-TODO: link to the deck, built on the official Rack It Up PPT template, 10 slides maximum.
-
----
-
-Deploy: import this repo at vercel.com/new. No config needed.
+AI disclosure: An AI coding assistant wrote the app code and documentation from the project brief. Gemini powers live question and revision analysis.
